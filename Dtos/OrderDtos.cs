@@ -3,10 +3,10 @@ using System.ComponentModel.DataAnnotations;
 namespace EcommerceApi.Dtos;
 
 public record CreateOrderRequest(
-    [property: Required, MinLength(10), MaxLength(300)] string ShippingAddress,
-    [property: MaxLength(500)] string? Notes);
+    [Required, MinLength(10), MaxLength(300)] string ShippingAddress,
+    [MaxLength(500)] string? Notes);
 
-public record UpdateOrderStatusRequest([property: Required] string Status);
+public record UpdateOrderStatusRequest([Required] string Status);
 
 public record OrderItemResponse(int ProductId, string ProductName, decimal UnitPrice, int Quantity, decimal LineTotal);
 

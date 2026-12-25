@@ -140,14 +140,14 @@ public class CartController : ControllerBase
                 c.Product!.Name,
                 c.Product.Price,
                 c.Quantity,
-                c.Product.Price * c.Quantity,
+                Math.Round(c.Product.Price * c.Quantity, 2),
                 c.Product.ImageUrl,
                 c.Product.Stock))
             .ToListAsync();
 
-        var subtotal = items.Sum(i => i.LineTotal);
+        var subtotal = Math.Round(items.Sum(i => i.LineTotal), 2);
         var shipping = items.Count == 0 || subtotal >= FreeShippingThreshold ? 0m : FlatShipping;
 
-        return new CartResponse(items, subtotal, shipping, subtotal + shipping, items.Sum(i => i.Quantity));
+        return new CartResponse(items, subtotal, shipping, Math.Round(subtotal + shipping, 2), items.Sum(i => i.Quantity));
     }
 }

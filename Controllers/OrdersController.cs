@@ -88,7 +88,7 @@ public class OrdersController : ControllerBase
             }
         }
 
-        var subtotal = cart.Sum(c => c.Product!.Price * c.Quantity);
+        var subtotal = Math.Round(cart.Sum(c => c.Product!.Price * c.Quantity), 2);
         var shipping = subtotal >= FreeShippingThreshold ? 0m : FlatShipping;
 
         var order = new Order
@@ -97,7 +97,7 @@ public class OrdersController : ControllerBase
             Status = OrderStatus.Pending,
             Subtotal = subtotal,
             Shipping = shipping,
-            Total = subtotal + shipping,
+            Total = Math.Round(subtotal + shipping, 2),
             ShippingAddress = request.ShippingAddress.Trim(),
             Notes = request.Notes?.Trim(),
             Items = cart.Select(c => new OrderItem
@@ -158,5 +158,5 @@ public class OrdersController : ControllerBase
         order.ShippingAddress,
         order.Notes,
         order.CreatedAt,
-        order.Items.Select(i => new OrderItemResponse(i.ProductId, i.ProductName, i.UnitPrice, i.Quantity, i.UnitPrice * i.Quantity)).ToList());
+        order.Items.Select(i => new OrderItemResponse(i.ProductId, i.ProductName, i.UnitPrice, i.Quantity, Math.Round(i.UnitPrice * i.Quantity, 2))).ToList());
 }

@@ -3,10 +3,10 @@ using System.ComponentModel.DataAnnotations;
 namespace EcommerceApi.Dtos;
 
 public record AddCartItemRequest(
-    [property: Range(1, int.MaxValue)] int ProductId,
-    [property: Range(1, 99)] int Quantity = 1);
+    [Range(1, int.MaxValue)] int ProductId,
+    [Range(1, 99)] int Quantity = 1);
 
-public record UpdateCartItemRequest([property: Range(1, 99)] int Quantity);
+public record UpdateCartItemRequest([Range(1, 99)] int Quantity);
 
 public record CartItemResponse(int Id, int ProductId, string ProductName, decimal UnitPrice, int Quantity, decimal LineTotal, string ImageUrl, int StockAvailable);
 
