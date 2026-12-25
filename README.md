@@ -2,7 +2,7 @@
 
 A REST API for an online store: catalogue, cart, checkout and order history, with real accounts and JWT bearer auth. Built with **ASP.NET Core 8**, **C#**, **Entity Framework Core** and **PostgreSQL**.
 
-**Live demo (Swagger UI):** <http://shop-api.flyasp.net/swagger>
+**Live demo (Swagger UI):** <https://shop-api.flyasp.net/swagger>
 
 Sign in with the demo account below, click **Authorize**, paste the token, and try the endpoints from the browser.
 
